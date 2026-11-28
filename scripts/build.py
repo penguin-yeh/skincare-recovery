@@ -12,31 +12,52 @@ def own(*pairs):
     return "".join(out)
 NO = '<span class="nohave">未有</span>'
 
+def ev(kind, n=""):
+    labels = {"ev": "研究支持", "ind": "間接證據", "cl": "診所衛教", "se": "常識"}
+    t = f'<span class="tg {kind}">{labels[kind]}</span>'
+    if n:
+        t += f'<sup class="rf"><a href="#refs">{n}</a></sup>'
+    return t
+
 # 每個 section: id, title, dates, note, groups[(name, [items])], tone
 S = []
 
-S.append(dict(id="pre14", title="術前兩週", dates="11/28 – 12/8", note="打底期：把皮膚養穩，不要有新變化。", groups=[
+S.append(dict(id="pre14", title="術前兩週", dates="11/28 – 12/8", note="打底期（到 12/11 都算術前）：把屏障養穩，不要有新刺激。", groups=[
  ("保養", [
-  "早上：溫和洗臉 → 維他命 C 精華 → 防曬（照最下面「防曬怎麼選」）。維他命 C 如果刺痛就改隔天擦",
-  "晚上：看當天膚況，照最下面「晚上怎麼擦」選一種",
-  "保濕面膜一週 2–3 次，冬天乾可以增加",
-  "不去角質，不做雷射、換膚等其他醫美",
+  "早上：溫和洗臉 → 維他命 C 精華 → 防曬（照最下面「防曬怎麼選」）。維他命 C 如果刺痛就改隔天擦"
+  + own(("早上精華", "維他命 C 精華"), ("室內防曬", "雅漾 Hydrance UV"), ("化妝防曬", "理膚寶水潤色防曬"), ("戶外", "Anessa 小金瓶")),
+  "晚上：看當天膚況，照最下面「晚上怎麼擦」選一種。這兩週以神經醯胺、玻尿酸、B5 把屏障養穩"
+  + ev("cl", "20")
+  + own(("神經醯胺／玻尿酸", "CeraVe 長效清爽保濕乳"), ("玻尿酸／B5", "CeraVe B5 精華"), ("B5／積雪草", "理膚寶水 Cicaplast")),
+  "保濕面膜一週 2–3 次，冬天乾可以增加" + own(("保濕面膜", "保濕面膜")),
+  ev("cl", "18·19·21·24") + "不去角質，不做雷射、換膚、蠟除毛、脫毛（美、日診所常建議術前 1–2 週避開這些）",
   "不自己加擦 A 酸或 A 醇（已經在吃口服 A 酸，疊擦容易過乾、脫皮、屏障變差；想加先問醫師）",
-  "不換新保養品，避免突然過敏",
+  ev("cl") + "不換新保養品。術後要用的新品（精華、修護霜、防曬），這兩週先在耳後或下顎試用，不要等到術後才第一次用。新產品一律先問醫師",
+  ev("cl", "20·21·24") + "嚴格防曬，避免曬傷、曬黑（韓、日診所常說術前 1–2 週少曝曬；美診所若當天曬傷會改期，曬傷也較容易術後反黑）",
+  ev("cl", "18·20·21·22·23") + "從 12/5（術前一週）起：台、日、韓、美診所多建議停外用 A 醇、酸類、去角質；日本有的診所會提前到 2 週（含對苯二酚、痘藥）。你的計畫是 12/9 才停維他命 C 精華，想提前停先問醫師",
+  ev("cl", "18·19·20") + "有唇皰疹病史一定要告訴醫師，可能需預防性用藥；正在發作、或臉上有明顯發炎大痘、感染，先請醫師評估要不要延期",
  ]),
  ("飲食與補充品", [
   f"口服 A 酸：要不要停、什麼時候停，<b>{A}</b>。看診時要告訴醫師你在吃，不要自己決定停藥日",
-  "停魚油（術前 1–2 週）",
-  "如果有吃高劑量維他命 E、銀杏、薑黃，一起停",
-  "照吃：口服維他命 C（早餐後）、膠原蛋白粉（每天，連續 8–12 週）、益生菌、蔬菜粉（確認沒有額外添加維他命 A）、抹茶類腸胃粉（早上或中午）、每天一小把冷凍藍莓",
+  ev("cl", "18·19·24·25") + f"停魚油（術前 1–2 週）；恢復時間<b>{A}</b>。診所常見是為了減少瘀青、點狀出血（停用天數各家從 3 天到 1–2 週都有）",
+  ev("cl", "18·19·24·25") + "如果有吃高劑量維他命 E、銀杏、薑黃，一起停；有些診所也會提到高劑量大蒜補充品、月見草油，先問醫師。處方抗凝血藥不要自己停",
+  ev("ev", "1") + "蛋白質每餐一份（蛋、豆腐、雞肉、魚）；維他命 C 照吃（口服；芭樂、奇異果也可以）"
+  + own(("口服維他命 C", "口服維他命 C")),
+  ev("ev", "1") + "鋅從食物來就好（蛋、肉、蚵），不必另買鋅錠，除非醫師說缺鋅",
+  ev("se") + "水喝夠，不要等口渴才補",
+  "照吃：膠原蛋白粉（每天，連續 8–12 週）、益生菌、蔬菜粉（確認沒有額外添加維他命 A）、抹茶類腸胃粉（早上或中午）、每天一小把冷凍藍莓"
+  + own(("膠原蛋白粉", "膠原蛋白粉"), ("益生菌", "益生菌"), ("蔬菜粉", "蔬菜粉"), ("抹茶類腸胃粉", "抹茶類腸胃粉")),
+  ev("cl", "18·21·24") + "這兩週開始少喝酒；12/11 起不碰（美診所有的建議術前 5 天，日診所多從前一天起）",
+  ev("cl", "7·18·24") + "不要自己吃布洛芬、阿斯匹靈來預防不適（有的診所術前 3–5 天就建議停），除非醫師說可以；處方藥不要自己停",
  ]),
  ("作息與睡眠", [
-  "睡滿 7–8 小時，入睡和起床時間盡量固定（睡太少會拖慢皮膚屏障修復）",
+  ev("ev", "2·3") + "睡滿 7–8 小時，入睡和起床時間盡量固定（睡太少會拖慢皮膚屏障修復）",
  ]),
  ("生活注意", [
-  "避免曬傷（曬傷會讓術後更容易發炎、反黑）",
+  ev("cl", "20·24") + "避免曬傷（曬傷會讓術後更容易發炎、反黑；有曬傷通常要改期）",
   "行事曆確認：12/12 之後 5–7 天沒有重要活動",
-  "準備護唇膏（吃口服 A 酸嘴唇容易乾裂）",
+  "準備護唇膏（吃口服 A 酸嘴唇容易乾裂）" + own(("護唇膏", "護唇膏")),
+  ev("cl") + "可以開始把術後包放在一起，方便 12/9 之後再核對一次（活泉水、B5、Cicaplast、保濕面膜、雅漾 SPF30、護唇膏）",
  ]),
  ("化妝", [
   "要化妝或會出門曬太陽的日子，防曬照「防曬怎麼選」換",
@@ -45,23 +66,30 @@ S.append(dict(id="pre14", title="術前兩週", dates="11/28 – 12/8", note="�
 
 S.append(dict(id="pre3", title="術前 2–3 天", dates="12/9 – 12/11", note="最後準備：停刺激、備好東西、確認皮膚狀況。", groups=[
  ("保養", [
-  "從 12/9 起，停擦維他命 C 精華和任何酸類",
-  "早上：溫和洗臉 → 雅漾 Hydrance UV（它本身保濕，不用再擦乳液）",
-  "晚上：照平常，普通膚況就洗臉 → CeraVe 長效清爽保濕乳",
+  ev("cl", "18·24") + "從 12/9 起，停擦維他命 C 精華和任何酸類（美診所常在術前 3–5 天停低 pH 維他命 C 和酸類）"
+  + own(("先停", "維他命 C 精華")),
+  "早上：溫和洗臉 → 雅漾 Hydrance UV（它本身保濕，不用再擦乳液）" + own(("早上防曬", "雅漾 Hydrance UV")),
+  "晚上：照平常，普通膚況就洗臉 → CeraVe 長效清爽保濕乳；需要再補水可加 B5，局部很乾再點 Cicaplast"
+  + own(("乳液", "CeraVe 長效清爽保濕乳"), ("B5", "CeraVe B5 精華"), ("局部修護", "理膚寶水 Cicaplast")),
+  ev("cl") + "保養越單純越好，不再試新品；術後包若還沒試過，現在只在耳後或下顎試，不要整臉換新",
  ]),
  ("飲食與補充品", [
-  "魚油、高劑量維他命 E／銀杏／薑黃維持停用（照前兩週）",
-  "其他補充品照吃",
-  f"口服 A 酸：<b>{A}</b>，並再提醒醫師你有在吃",
+  ev("cl", "18·24") + f"魚油、高劑量維他命 E／銀杏／薑黃維持停用（照前兩週）；恢復時間<b>{A}</b>",
+  ev("ev", "1") + "蛋白質、水分繼續顧好；口服維他命 C、膠原蛋白粉照吃"
+  + own(("口服維他命 C", "口服維他命 C"), ("膠原蛋白粉", "膠原蛋白粉")),
+  ev("cl", "18·21·24") + "12/11 不喝酒（美診所有的建議術前 5 天，日診所多從前一天起）",
+  ev("cl", "7·18·24") + "不要自己吃布洛芬、阿斯匹靈；處方藥不要自己停",
+  f"口服 A 酸：<b>{A}</b>，並再提醒醫師你有在吃（若可能加做 TCA CROSS，一起講）",
  ]),
  ("作息與睡眠", [
-  "每天睡滿 7–8 小時、時間固定；12/11 晚上不要熬夜",
+  ev("ev", "2·26") + "每天睡滿 7–8 小時、時間固定；12/11 晚上不要熬夜（PTT 也常說術前睡飽，代謝較好）",
  ]),
  ("生活注意", [
-  "檢查有沒有皰疹、發炎的大痘痘，有的話請醫師評估要不要延期",
-  "洗枕頭套、毛巾、化妝刷",
-  "術後用品放在一起：雅漾活泉水、CeraVe B5 精華、Cicaplast B5、保濕面膜、雅漾抗 UV 多效隔離乳 SPF30、護唇膏",
-  "避免曬傷、避免新的刺激（不嘗試新產品）",
+  ev("cl", "18·20·24") + "檢查有沒有皰疹、發炎的大痘痘，有的話請醫師評估要不要延期",
+  ev("cl", "7") + "洗枕頭套、毛巾、化妝刷",
+  ev("cl") + "術後用品放在一起："
+  + own(("活泉水", "雅漾活泉水"), ("B5", "CeraVe B5 精華"), ("修護", "理膚寶水 Cicaplast"), ("面膜", "保濕面膜"), ("術後防曬", "雅漾抗 UV 多效隔離乳 SPF30"), ("護唇膏", "護唇膏")),
+  ev("cl") + "避免曬傷、避免新的刺激（不嘗試新產品）",
  ]),
  ("化妝", [
   "可以照常化妝，但保養不要用維他命 C 和酸類",
@@ -389,6 +417,14 @@ E.append("<h3>多做</h3>" + tips([
  ("cl", "診所當天如果有提供冷卻或 LED，可以問要不要加，不是必做。", "12"),
  ("cl", "<b>換乾淨枕頭套、頭墊高、出門戴帽子</b>：已在時間軸清單裡，這幾件不用花錢，對減少摩擦、腫和反黑很實際。", "7·12"),
 ]))
+E.append("<h3>術前可以多做</h3>" + tips([
+ ("cl", "<b>把屏障養滿</b>：術前兩週以神經醯胺、玻尿酸、B5 為主，保濕面膜 2–3 次；這比臨時再買一堆術後新品更實際。"
+  + own(("神經醯胺／玻尿酸", "CeraVe 長效清爽保濕乳"), ("玻尿酸／B5", "CeraVe B5 精華"), ("B5／積雪草", "理膚寶水 Cicaplast"), ("保濕面膜", "保濕面膜")), "20·21"),
+ ("cl", "<b>術後用品先在耳後試用</b>：活泉水、B5、Cicaplast、術後防曬不要等到 12/12 才第一次用。新產品一律先問醫師。"
+  + own(("活泉水", "雅漾活泉水"), ("B5", "CeraVe B5 精華"), ("修護", "理膚寶水 Cicaplast"), ("術後防曬", "雅漾 SPF30")), ""),
+ ("cl", "<b>唇皰疹病史、發炎大痘先告訴醫師</b>：美、韓診所常會評估預防性用藥或改期，不要自己撐到當天。", "18·19·20"),
+ ("cl", "<b>12/11 不喝酒、睡飽、水喝夠</b>：PTT 也常推術前多吃維他命 C、保濕做滿、前一晚睡飽。", "21·24·26"),
+]))
 E.append(f'<p class="mini">以上是網友與診所常見建議，不是醫療建議，也不能取代雅丰醫師的指示。口服 A 酸、魚油與任何新補充品的增減，一律<b>{A}</b>。</p>')
 
 extra_html = (
@@ -415,6 +451,15 @@ REFS = [
  ("韓國皮膚科：術後不必另買專用化妝品，神經醯胺、玻尿酸為主", "https://health.chosun.com/site/data/html_dir/2026/11/25/2026112502432.html"),
  ("Glutathione for skin lightening: a critical narrative review（口服穀胱甘肽證據有限）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13580517/"),
  ("Low-level laser (light) therapy (LLLT) in skin（光線治療的間接研究）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4126803/"),
+ ("Renew Laser & Aesthetic Medicine：微針術前術後衛教（術前 3–5 天停活性成分；1 週停魚油／維他命 E；5 天少喝酒；皰疹預防）", "https://www.renewlasermed.com/treatment-guidelines/microneedling/"),
+ ("LeMed Spa：Microneedling Pre-Care（2 週防曬、停血液變稀的補充品；1 週停 A 醇／酸類與蠟除毛；術前 24 小時不喝酒）", "https://lemedspa.com/care/pre/microneedling"),
+ ("韓國世顏皮膚科：黃金微針術前術後（術前 3–7 天停 A 酸／A 醇／果酸／去角質；1–2 週防曬；皰疹病史告知）", "https://seyeclinic.com/zh-TW/posts/potenza-rf-microneedling-pre-post-care-guide-seyeclinic"),
+ ("日本 IC Clinic：ダーマペン施術流程（1–2 週避免過度日曬與蠟除毛；1 週停 retinol／peel；前一天不喝酒）", "https://ic-clinic-ueno.com/treatment/nikibi/nikibiato/dermapen/column-dermapen-treatment-flow/"),
+ ("日本 Proud Clinic：ダーマペン4 注意事項（對苯二酚、retinol、peel、痘藥常提前 2 週停）", "https://proudclinic.co.jp/sp/prior_confirmation/confirmation_dermapen.html"),
+ ("日本 Melia Beauty Clinic：ダーマペン注意點（1 週停對苯二酚／retinol／peel）", "https://melia-beautyclinic.com/service/dermapen/"),
+ ("DermSkinHealth：Microneedling Pre & Post Care（2 週避免蠟除毛／雷射／日曬；5 天停活性成分、魚油、銀杏、維他命 E；24 小時不喝酒）", "https://dermskinhealth.com/wp-content/uploads/2026/04/DSH-Pre-Post-Care-Microneedling.pdf"),
+ ("Skin Clique：Microneedling Pre-Appointment（1 週停 A 醇與酸類；3 天停魚油／維他命 E／阿斯匹靈，處方藥除外）", "https://www.skinclique.com/treatments/articles/microneedling-pre-appointment-instructions"),
+ ("PTT facelift：醫美術前準備（多吃維他命 C、多喝水、睡飽、保濕做滿）", "https://www.ptt.cc/bbs/facelift/M.1765187344.A.F39.html"),
 ]
 refs = "".join(f'<li><a href="{u}" rel="noopener noreferrer">{t}</a></li>' for t, u in REFS)
 boost_html = (
@@ -438,7 +483,7 @@ def tag_ids(sec):
 def render_item(i, t):
     sub = t.startswith("　")
     cls = ' class="sub"' if sub else ""
-    return f'<li{cls}><label><input type="checkbox" data-k="{i}"><span>{t.lstrip("　")}</span></label></li>'
+    return f'<li{cls}>{t.lstrip("　")}</li>'
 
 def render_sec(sec):
     tone = sec.get("tone", "")
@@ -446,8 +491,7 @@ def render_sec(sec):
     for name, its in tag_ids(sec):
         g += f'<h3>{name}</h3><ul class="list">' + "".join(render_item(i, t) for i, t in its) + "</ul>"
     return (f'<section class="card {tone}" id="{sec["id"]}" data-sec="{sec["id"]}">'
-            f'<header><div><h2>{sec["title"]}</h2><p class="dates">{sec["dates"]}</p></div>'
-            f'<span class="prog" data-prog="{sec["id"]}">0/0</span></header>'
+            f'<header><div><h2>{sec["title"]}</h2><p class="dates">{sec["dates"]}</p></div></header>'
             f'<p class="note">{sec["note"]}</p>{g}</section>')
 
 nav = [("boost", "恢復更快"), ("extra", "可以多做")] + [(s["id"], s["title"].replace("如果加做 TCA CROSS", "TCA 加做")) for s in S] + [("ref", "快速對照"), ("warn", "回診警訊"), ("refs", "參考")]
@@ -457,7 +501,6 @@ four = "".join(f"<li><b>{a}</b>：{b}</li>" for a, b in FOUR)
 sun = "".join(f"<tr><th>{a}</th><td><b>{b}</b><br>{c}</td></tr>" for a, b, c in SUN)
 night = "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in NIGHT)
 warn = "".join(f"<li>{w}</li>" for w in WARN)
-sec_ids = ",".join(f'"{s["id"]}"' for s in S)
 
 CSS = r"""
 :root{color-scheme:light;--bg:#eef3f1;--fg:#16262a;--muted:#52666a;--paper:#fafcfb;--line:#cddad6;--mast:#0f5f66;--mast-fg:#f2fcfb;--mast-muted:#cfeeea;--accent:#0f5f66;--tca-bg:#fff3ea;--tca-line:#e3b08a;--tca-ink:#8a3d08;--warn-bg:#fdecec;--warn-line:#d89a9a;--warn-ink:#8a1f1f;--now:#c2410c;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
@@ -473,9 +516,6 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-
 .count{display:flex;align-items:baseline;gap:.5rem;margin-top:.8rem}
 .count b{font-size:2.6rem;line-height:1;color:#fff}
 .count span{color:var(--mast-muted);font-size:.95rem}
-.bar{height:.5rem;border-radius:999px;background:rgba(255,255,255,.22);margin-top:.7rem;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:#fff;transition:width .2s}
-.barlabel{font-size:.78rem;color:var(--mast-muted);margin-top:.3rem}
 nav.chips{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem 1rem}
 nav.chips .in{display:flex;gap:.4rem;max-width:42rem;margin:0 auto;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 nav.chips .in::-webkit-scrollbar{display:none}
@@ -488,18 +528,12 @@ main{max-width:42rem;margin:0 auto;padding:1rem 1rem 3rem}
 .card h2{margin:0;font-size:1.2rem}
 .dates{margin:.1rem 0 0;color:var(--muted);font-size:.85rem;font-weight:700}
 .card.now .dates::after{content:"　← 現在在這裡";color:var(--now)}
-.prog{flex:none;border-radius:999px;border:1px solid var(--line);padding:.1rem .6rem;font-size:.8rem;font-weight:700;color:var(--muted)}
-.prog.done{background:var(--accent);border-color:var(--accent);color:var(--paper)}
 .note{margin:.6rem 0 .2rem;color:var(--muted);font-size:.9rem}
 h3{margin:1rem 0 .2rem;font-size:.82rem;letter-spacing:.06em;color:var(--accent)}
-.list{list-style:none;margin:0;padding:0}
-.list li{border-top:1px solid var(--line)}
+.list{list-style:disc;margin:0;padding:0 0 0 1.15rem}
+.list li{border-top:1px solid var(--line);padding:.55rem 0 .55rem .1rem}
 .list li:first-child{border-top:0}
-.list li.sub{border-top:0}
-.list li.sub label{padding-left:2rem;padding-top:.15rem;padding-bottom:.15rem}
-label{display:flex;gap:.65rem;align-items:flex-start;padding:.55rem 0;cursor:pointer}
-input[type=checkbox]{flex:none;width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--accent)}
-input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.list li.sub{border-top:0;padding-top:.15rem;padding-bottom:.15rem;margin-left:.55rem}
 .card.tca{background:var(--tca-bg);border-color:var(--tca-line)}
 .card.tca h2,.card.tca h3{color:var(--tca-ink)}
 .card.tca .list li{border-color:var(--tca-line)}
@@ -516,7 +550,6 @@ th{width:32%;font-weight:700}
 .card.warn h2{color:var(--warn-ink)}
 .card.warn ul{margin:.5rem 0 0;padding-left:1.1rem}
 .card.warn li{margin:.3rem 0}
-.reset{display:block;margin:0 0 1rem;width:100%;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--muted);padding:.55rem;font:inherit;font-size:.85rem;cursor:pointer}
 .card.boost{border:2px solid var(--accent);border-top-width:6px}
 .card.boost h2{font-size:1.3rem}
 .card.boost h3{font-size:.95rem;margin:1.4rem 0 .4rem;padding-top:.8rem;border-top:1px solid var(--line);color:var(--fg)}
@@ -561,20 +594,7 @@ footer p{margin:.3rem 0}
 
 JS = r"""
 (function(){
-var KEY="skincare-recovery-1212:v1";
-var SECS=[%SECS%];
 var DATES={pre14:["2026-11-28","2026-12-08"],pre3:["2026-12-09","2026-12-11"],d0:["2026-12-12","2026-12-12"],d01:["2026-12-12","2026-12-13"],d24:["2026-12-14","2026-12-16"],d57:["2026-12-17","2026-12-19"],w2:["2026-12-20","2026-12-26"]};
-var st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-var boxes=[].slice.call(document.querySelectorAll("input[data-k]"));
-boxes.forEach(function(b){b.checked=!!st[b.dataset.k];b.addEventListener("change",function(){if(b.checked)st[b.dataset.k]=1;else delete st[b.dataset.k];save();upd()})});
-function upd(){
- var tot=0,done=0;
- SECS.forEach(function(id){var sec=document.getElementById(id);var bs=[].slice.call(sec.querySelectorAll("input[data-k]"));var d=bs.filter(function(b){return b.checked}).length;var p=document.querySelector('[data-prog="'+id+'"]');p.textContent=d+"/"+bs.length;p.classList.toggle("done",d===bs.length&&bs.length>0);tot+=bs.length;done+=d});
- var pct=tot?Math.round(done*100/tot):0;
- document.getElementById("barfill").style.width=pct+"%";
- document.getElementById("barlabel").textContent="已完成 "+done+" / "+tot+"（"+pct+"%）";
-}
 function ymd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 var now=new Date();var today=ymd(now);
 var target=new Date(2026,11,12);var t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -587,10 +607,8 @@ var cur=null;
 ["pre14","pre3","d0","d01","d24","d57","w2"].forEach(function(id){var r=DATES[id];if(!cur&&today>=r[0]&&today<=r[1]&&id!=="d0"&&id!=="d01")cur=id});
 if(today==="2026-12-12")cur="d0";else if(today==="2026-12-13")cur="d01";
 if(cur){document.getElementById(cur).classList.add("now");var ch=document.querySelector('.chip[href="#'+cur+'"]');if(ch)ch.classList.add("now")}
-document.getElementById("reset").addEventListener("click",function(){if(confirm("要清除所有勾選嗎？")){st={};save();boxes.forEach(function(b){b.checked=false});upd()}});
-upd();
 })();
-""".replace("%SECS%", sec_ids)
+"""
 
 PAGE = f"""<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -613,10 +631,8 @@ PAGE = f"""<!DOCTYPE html>
 <div class="mast"><div class="wrap">
 <p class="kicker">得美微針 · 雅丰</p>
 <h1>微針恢復清單</h1>
-<p>2026/12/12（六）療程，可能加做 TCA CROSS。從術前兩週到術後第 2 週，勾選會記在這台裝置上。</p>
+<p>2026/12/12（六）療程，可能加做 TCA CROSS。從術前兩週到術後第 2 週的保養、飲食與作息清單。</p>
 <div class="count"><b id="cnt">–</b><span id="cntlabel"></span></div>
-<div class="bar"><i id="barfill"></i></div>
-<div class="barlabel" id="barlabel"></div>
 </div></div>
 <nav class="chips" aria-label="章節"><div class="in">{chips}</div></nav>
 <main>
@@ -632,7 +648,6 @@ PAGE = f"""<!DOCTYPE html>
 <section class="card warn" id="warn"><header><div><h2>出現這些要回診</h2><p class="dates">不要等，直接聯絡雅丰</p></div></header>
 <ul>{warn}</ul></section>
 {refs_html}
-<button class="reset" id="reset" type="button">清除所有勾選</button>
 </main>
 <footer>
 <p>依據〈得美微針保養計畫〉整理，並加入睡眠、避免自行吃消炎藥、嚴格防曬等一般建議。與醫師的指示衝突時，<b>以醫師為準</b>。</p>
