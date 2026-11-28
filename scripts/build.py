@@ -352,6 +352,43 @@ B.append('<h3>酒、菸、咖啡因</h3>' + tips([
 ]))
 B.append('<p class="mini">以上是一般建議，不是醫療建議。你在吃口服 A 酸，任何吃藥、停藥、恢復的決定都<b>照醫師指示</b>，並請醫師知道你要做微針、可能加 TCA。</p>')
 
+HAVE = '<span class="have">手上已有</span>'
+E = []
+E.append('<p class="note" style="margin-top:.35rem">這不是必買清單。你已經有 CeraVe 乳液、B5 精華、Cicaplast、保濕面膜，先把這些用好通常就夠。任何新的吃的、擦的、儀器，都<b>先問醫師</b>，並告訴醫師你在吃口服 A 酸；增減一律<b>照醫師指示</b>。</p>')
+E.append("<h3>多吃</h3>" + tips([
+ ("ind", "<b>蛋白質吃夠</b>：術前到術後都要，每餐一份。傷口研究支持吃夠，沒有微針的直接研究。計畫裡已有。" + HAVE, "1"),
+ ("ind", "<b>口服維他命 C、芭樂或奇異果</b>：照計畫吃即可，不用另外加量。研究只證明缺乏時補充有用。" + HAVE, "1"),
+ ("ind", "<b>膠原蛋白粉</b>：每天固定吃，連續 8–12 週。對膚質有小幅研究，不是傷口加速劑，也不能取代正餐蛋白質。" + HAVE, "5"),
+ ("ind", "<b>鋅從食物來</b>：蛋、雞肉、牛肉、蚵仔就夠。沒有缺乏時不必另買鋅錠，過量會干擾銅。", "1"),
+ ("ind", f"<b>口服穀胱甘肽</b>：亞洲網友在皮秒、雷射後常用來防反黑。目前研究多在美白，對微針後反黑的直接證據不足。不要自己加；你在吃口服 A 酸，<b>先問醫師，{A}</b>。", "16"),
+ ("se", f"<b>口服神經醯胺、口服 PDRN</b>：網友討論多，證據有限，不是這次療程的必需品。想試要<b>先問醫師，{A}</b>。"),
+ ("cl", f"<b>鳳梨酵素、山金車</b>：有人用來消腫，但部分美國微針診所明確建議術後一週不要用（和自行吃消炎藥一樣，可能影響需要的發炎反應）。不要自己吃來消腫，<b>先問醫師，{A}</b>。", "7"),
+]))
+E.append("<h3>多擦</h3>" + tips([
+ ("cl", "<b>玻尿酸補水</b>：台灣、日本、韓國、歐美診所和 PTT 都很常推。3–4 小時後開始保養時輕拍，刺痛就停。你的 CeraVe B5 精華已在做這件事。" + HAVE, "9·11·12"),
+ ("cl", "<b>神經醯胺鎖水</b>：診所常見建議，用來支援屏障。你的 CeraVe 乳液已含神經醯胺；第 5 天後當晚上主力，更乾可依計畫搭配。不必再新買一堆。" + HAVE, "11·12·15"),
+ ("cl", "<b>B5、積雪草（Cicaplast）</b>：PTT 和日本診所常推術後修復。你已有，術後照計畫薄擦；不要塗太厚，早上也不要厚擦再上防曬。" + HAVE, "10·12"),
+ ("cl", "<b>活泉水</b>：發熱、緊繃時隨時噴，噴完不擦乾再接下一步。計畫裡已有。" + HAVE, "12"),
+ ("cl", f"<b>單純保濕面膜</b>：計畫第 1–4 天可加量。選無酒精、香精、酸類、美白的；敷 10–15 分鐘，不要敷到乾，取下輕拍再鎖水。有滲液、厚痂，或剛做完皮膚還不穩，先不要自己敷，<b>問過醫師再開始</b>。刺痛就拿掉。" + HAVE, "13"),
+ ("se", f"<b>診所或醫美級修復面膜、凍膜</b>：網友有人說退紅比較快，但不是必須，也有人亂敷反而過敏。有滲液或 TCA 小痂，不要自己貼沒問過的面膜。<b>先問醫師</b>。", "10"),
+ ("cl", f"<b>人工皮、敷料</b>：較常用在飛梭或較深的點狀傷口；微針全臉通常不必自己貼。TCA 小痂除非醫師交代，否則不要自行包覆或撕掉。<b>先問醫師，{A}</b>。"),
+ ("cl", f"<b>診所當下塗的修復精華、PDRN</b>：診所常在微針後立刻塗，跟醫師走即可。不要把外面買的安瓶，自己往還開放的針孔上塗。<b>先問醫師</b>。", "14"),
+ ("cl", "<b>維他命 C 精華、酸類、A 醇先停</b>：照計畫，術前 2–3 天到術後 5–7 天、不刺痛不脫皮再加回。不要為了「更好」提早擦。你手上的維他命 C 精華這段時間先收起來。", "11·14"),
+]))
+E.append("<h3>多做</h3>" + tips([
+ ("cl", f"<b>溫和冷敷</b>：日本診所常建議，美國也有說可用涼爽、但不要冰死的敷法。當天熱、紅時，用乾淨毛巾包保冷劑，一次約 5–10 分鐘；不要冰塊直接冰在臉上，也不要長時間冰。TCA 點到的地方<b>先問醫師</b>。", "12·7"),
+ ("ind", f"<b>LED 紅光或近紅外光</b>：部分日、美診所術後會做。光線促進修復有間接研究，但針對微針加速恢復的直接研究不多。家用 LED 面罩：皮膚還在滲、很紅、很刺時先不要用；你在吃口服 A 酸，對光較敏感，<b>務必先問醫師，{A}</b>，並做好護眼。", "12·17"),
+ ("cl", "診所當天如果有提供冷卻或 LED，可以問要不要加，不是必做。", "12"),
+ ("cl", "<b>換乾淨枕頭套、頭墊高、出門戴帽子</b>：已在時間軸清單裡，這幾件不用花錢，對減少摩擦、腫和反黑很實際。" + HAVE, "7·12"),
+]))
+E.append(f'<p class="mini">以上是網友與診所常見建議，不是醫療建議，也不能取代雅丰醫師的指示。口服 A 酸、魚油與任何新補充品的增減，一律<b>{A}</b>。</p>')
+
+extra_html = (
+ '<section class="card boost extra" id="extra"><header><div><h2>可以多做的事（網友與診所推薦）</h2>'
+ '<p class="dates">多吃、多擦、多做。先用手上的，新的都先問醫師</p></div></header>'
+ + "".join(E) + "</section>"
+)
+
 REFS = [
  ("Diet in Wound Care: Can Nutrition Impact Healing?（Cutis 2021，蛋白質、維他命 C、鋅）", "https://doi.org/10.12788/cutis.0407"),
  ("睡眠限制會延遲皮膚屏障修復（J Appl Physiol 2018）", "https://doi.org/10.1152/japplphysiol.00547.2017"),
@@ -361,6 +398,15 @@ REFS = [
  ("Caffeine Effects on Sleep Taken 0, 3, or 6 Hours before Going to Bed（J Clin Sleep Med 2013）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807/"),
  ("Stone Oak Dermatology：微針術前術後衛教（睡姿、運動、酒精、布洛芬）", "https://www.stoneoakdermatology.com/media/uploads/2023/07/Microneedling-Pre-and-Post-Care-Instructions.pdf"),
  ("荃威診所：微針電波術後護理及注意事項（台灣診所衛教）", "https://www.wholehealth8899.com/article_detail/47"),
+ ("PTT：術後保濕常推玻尿酸、神經醯胺、積雪草", "https://www.ptt.cc/bbs/facelift/M.1563246265.A.F18.html"),
+ ("PTT：醫美術後保養品討論（理膚 B5、CeraVe）", "https://www.ptt.cc/bbs/facelift/M.1776672455.A.569.html"),
+ ("得美漾皮膚專科：醫美術後保養成分與避開事項", "https://www.dermayoung.com.tw/aftercare/"),
+ ("日本 IC Clinic：ダーマペン術後的冷卻、保濕與 LED", "https://ic-clinic-ueno.com/column/column-dermapen-redness-downtime/"),
+ ("醫美術後面膜怎麼挑（保濕為主，避開酸與去角質）", "https://jiliskin.com/posters/10304"),
+ ("韓國 MTS 術後照護：玻尿酸、神經醯胺、B5、積雪草；診所常塗 PDRN", "https://smeem.co.kr/guide/procedure-mts/"),
+ ("韓國皮膚科：術後不必另買專用化妝品，神經醯胺、玻尿酸為主", "https://health.chosun.com/site/data/html_dir/2026/11/25/2026112502432.html"),
+ ("Glutathione for skin lightening: a critical narrative review（口服穀胱甘肽證據有限）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13580517/"),
+ ("Low-level laser (light) therapy (LLLT) in skin（光線治療的間接研究）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4126803/"),
 ]
 refs = "".join(f'<li><a href="{u}" rel="noopener noreferrer">{t}</a></li>' for t, u in REFS)
 boost_html = (
@@ -396,7 +442,7 @@ def render_sec(sec):
             f'<span class="prog" data-prog="{sec["id"]}">0/0</span></header>'
             f'<p class="note">{sec["note"]}</p>{g}</section>')
 
-nav = [("boost", "恢復更快")] + [(s["id"], s["title"].replace("如果加做 TCA CROSS", "TCA 加做")) for s in S] + [("ref", "快速對照"), ("warn", "回診警訊"), ("refs", "參考")]
+nav = [("boost", "恢復更快"), ("extra", "可以多做")] + [(s["id"], s["title"].replace("如果加做 TCA CROSS", "TCA 加做")) for s in S] + [("ref", "快速對照"), ("warn", "回診警訊"), ("refs", "參考")]
 chips = "".join(f'<a class="chip" href="#{i}">{t}</a>' for i, t in nav)
 secs = "".join(render_sec(s) for s in S)
 four = "".join(f"<li><b>{a}</b>：{b}</li>" for a, b in FOUR)
@@ -470,6 +516,8 @@ th{width:32%;font-weight:700}
 .legend .lg-row{display:grid;grid-template-columns:5.4rem 1fr;column-gap:.6rem;align-items:center}
 .legend .tg{width:5.4rem;margin-right:0;text-align:center;box-sizing:border-box}
 .legend .lg-desc{min-width:0}
+.have{display:inline-block;margin-left:.35rem;border:1px solid var(--accent);border-radius:999px;padding:.02rem .45rem;font-size:.68rem;font-weight:700;color:var(--accent);white-space:nowrap;vertical-align:middle}
+.card.extra{margin-top:0}
 .tg{display:inline-block;flex:none;border-radius:999px;padding:.05rem .55rem;font-size:.7rem;font-weight:700;line-height:1.5;margin-right:.35rem;white-space:nowrap;border:1px solid transparent}
 .tg.ev{background:var(--accent);color:var(--paper)}
 .tg.ind{background:var(--paper);color:var(--accent);border-color:var(--accent)}
@@ -565,6 +613,7 @@ PAGE = f"""<!DOCTYPE html>
 <main>
 <div class="four"><h2>先記住四件事</h2><ul>{four}</ul></div>
 {boost_html}
+{extra_html}
 {secs}
 <section class="card" id="ref"><header><div><h2>快速對照</h2><p class="dates">防曬怎麼選 · 晚上怎麼擦</p></div></header>
 <h3>防曬怎麼選（每天都要擦）</h3><table>{sun}</table>
