@@ -239,6 +239,132 @@ FOUR = [
  ("冬天保濕要更積極", "冬天乾加上口服 A 酸，術後保濕要比上次更積極。"),
 ]
 
+
+# ---------- 怎麼恢復更快：飲食與作息建議 ----------
+T = {
+ "ev":  '<span class="tg ev">研究支持</span>',
+ "ind": '<span class="tg ind">間接證據</span>',
+ "cl":  '<span class="tg cl">診所衛教</span>',
+ "se":  '<span class="tg se">常識</span>',
+}
+def tip(tag, text, ref=""):
+    r = f'<sup class="rf"><a href="#refs">{ref}</a></sup>' if ref else ""
+    return f'<li>{T[tag]}<span>{text}{r}</span></li>'
+def tips(rows):
+    return '<ul class="tips">' + "".join(tip(*r) for r in rows) + "</ul>"
+def tbl(head, rows, cls=""):
+    h = "".join(f"<th>{x}</th>" for x in head)
+    b = "".join("<tr>" + "".join(f'<td data-l="{head[i]}">{c}</td>' for i, c in enumerate(r)) + "</tr>" for r in rows)
+    return f'<div class="tw"><table class="grid {cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
+
+B = []
+B.append('<div class="legend">'
+ + T["ev"] + "有人體研究／整合分析　" + T["ind"] + "來自其他傷口研究，沒有微針的直接研究　" + T["cl"] + "多間診所衛教常見，沒有直接研究　" + T["se"] + "一般健康常識，沒有針對微針的研究"
+ + '</div>')
+
+B.append('<h3>先抓這 5 件事（效果最大）</h3>' + tips([
+ ("ev", "<b>睡好、睡固定：</b>每晚 23:00 前後上床、睡滿 7–8 小時。實驗中睡眠被限制的人，皮膚屏障修復比睡飽的人慢約 0.8 天（4.2 天 → 5.0 天）；睡眠不足和心理壓力也會讓屏障修復變慢", "2·3"),
+ ("ind", "<b>每餐都吃到蛋白質：</b>傷口癒合需要蛋白質。一般成人 0.8 g/公斤；傷口研究常用 1.25–1.5 g/公斤當上限參考。沒有微針的直接研究，吃到這個範圍就夠，不用再多", "1"),
+ ("ev", "<b>酒和菸先停：</b>酒精會影響傷口血管生成、膠原和感染抵抗力；抽菸會延長癒合、增加感染", "4"),
+ ("cl", "<b>前 3 天少汗、少熱：</b>不流汗、不泡湯三溫暖、洗澡水不要燙；汗水和高溫會刺激還沒穩的皮膚", "7·8"),
+ ("se", "<b>不摳、不搓、每天防曬：</b>這是你自己最能控制、也最影響反黑的兩件事（細節看下方各階段清單）"),
+]))
+
+B.append('<h3>三個階段，各做什麼</h3>' + tbl(["階段", "吃", "作息與生活"], [
+ ["<b>術前一週</b><br>12/5 – 12/11",
+  "每餐一份蛋白質，不要節食或少吃一餐；芭樂或奇異果每天一份；酒停掉；不吃沒吃過的新東西（避免過敏）；魚油、高劑量維他命 E、銀杏、薑黃照計畫已停",
+  "固定 23:00 睡、07:00 起（週末起床不要晚超過 1 小時）；12/11（五）不熬夜、不喝酒；開始少接工作壓力大的事；保養照計畫，不試新品"],
+ ["<b>術後前 3 天</b><br>12/12 – 12/14",
+  "清淡、好消化；蛋白質比平常更用心吃滿；多喝水；酒不碰；辛辣、油炸先少吃（診所常見建議，證據弱）；不自己吃布洛芬等消炎止痛藥或口服類固醇，要吃藥照醫師指示",
+  "不流汗、不運動（散步可以）；洗澡溫水短時間；睡覺頭墊高、仰睡、乾淨枕頭套；23:00 前睡；少碰臉、手機和眼鏡擦乾淨"],
+ ["<b>之後</b><br>12/15 – 12/26",
+  "飲食回到均衡，但蛋白質、蔬果、水不要放掉；酒至少撐到第 1 週（12/19）之後再說，喝之前先問醫師，因為你在吃口服 A 酸；補充品照吃",
+  "12/17 起輕度運動，12/20 起恢復正常；保持固定睡眠；每天防曬到底；掉痂、脫皮都不摳"],
+]))
+
+B.append('<h3>吃什麼、吃多少（台灣常見食物版）</h3>' + tips([
+ ("ind", "<b>蛋白質目標：</b>體重 × 1.2–1.5 g。例如 60 公斤約 72–90 g。這是參考範圍，不用精算；<b>吃過量沒有更好</b>", "1"),
+ ("se", "<b>一眼估量：</b>雞蛋 1 顆約 6 g；無糖豆漿 1 杯（240 ml）約 7 g；雞胸或魚一個手掌心大（約 100 g）約 20–25 g；板豆腐一塊（約 150 g）約 12 g；無糖優格一杯約 8–10 g。數字是約略值"),
+ ("se", "<b>分散到三餐：</b>早餐 2 顆蛋 + 一杯豆漿，午晚餐各一個手掌心的雞、魚、豆腐或蛋，加點心補一份，比晚餐一次吃很多更好顧"),
+ ("ind", "<b>維他命 C：</b>它是做膠原要用的原料，但研究只證明「缺乏時補充有用」，高劑量不會更快好。所以芭樂（半顆～1 顆）或奇異果（1–2 顆）每天一份加上正常蔬菜就夠，不用另外加量", "1"),
+ ("ind", "<b>鋅：</b>也是膠原和修復需要的，但沒缺乏時補充沒有好處，過量還會干擾銅。<b>吃食物就好</b>：雞蛋、雞肉、牛肉、豆類、蚵仔都有（你不用另外買鋅），沒有過敏的話海鮮不用忌口（照計畫）", "1"),
+ ("se", "<b>每餐有兩份蔬菜</b>（約 1 碗煮熟）；自助餐、便當選一份蛋白質加青菜，滷肉飯、炸物少一點"),
+ ("se", "<b>水：</b>白天分次喝，到睡前 2 小時前喝完；尿液淡黃色就夠。小型研究顯示多喝水可能讓皮膚含水量稍微上升，但不能證明修復更快；你吃口服 A 酸又是冬天，喝水本來就不嫌多"),
+ ("cl", "<b>辛辣、火鍋麻辣、燒烤：</b>術後前 3 天先少吃，會讓臉更熱更紅的就避開；之後正常。海鮮不用忌口，除非你會過敏（照計畫）", "7·8"),
+]))
+
+B.append('<h3>手邊補充品怎麼吃</h3>' + tbl(["補充品", "什麼時候", "重點"], [
+ ["<b>維他命 C</b>", "早餐後（空腹容易胃不舒服）", "照包裝劑量就好。研究顯示沒缺乏時加大劑量沒有更快好；術前沒要停，術後照吃"],
+ ["<b>膠原蛋白粉</b>", "早上加進無糖豆漿或飲料，每天固定", "整合分析顯示連續 8 週以上對膚質有小幅幫助，但試驗品質參差；它不是傷口加速劑，也不能取代雞蛋、豆腐、魚這些蛋白質來源。連續吃 8–12 週再評估"],
+ ["<b>蔬菜粉</b>", "早餐時沖水", "不能取代真的蔬菜。再確認一次沒有額外添加維他命 A；你在吃口服 A 酸，這點問醫師"],
+ ["<b>益生菌</b>", "早餐前或早餐後，照包裝寫的", "避免熱飲沖。對微針恢復沒有直接研究，維持腸胃穩定、不要因為吃壞肚子而影響睡眠就好"],
+ ["<b>抹茶類腸胃粉</b>", "早上或中午；23:00 睡的話最晚下午 2 點前", "含咖啡因。研究顯示睡前 6 小時內喝咖啡因（400 mg，約 3–4 杯咖啡）仍會讓總睡眠時間少約 1 小時，所以放在上午最安全", ],
+ ["<b>魚油、高劑量維他命 E、銀杏、薑黃</b>", "術前已停", "術後何時恢復，<b>照醫師指示</b>，回診時問"],
+ ["<b>口服 A 酸</b>", "—", "停藥、恢復時間一律<b>照醫師指示</b>；不要自己決定，並請醫師知道你在吃"],
+]))
+B.append('<p class="mini">補充品相關：維他命 C 與鋅 <sup class="rf"><a href="#refs">1</a></sup>，膠原蛋白 <sup class="rf"><a href="#refs">5</a></sup>，咖啡因 <sup class="rf"><a href="#refs">6</a></sup>。</p>')
+
+B.append('<h3>術後前 3 天，一天怎麼吃（範例）</h3>' + tbl(["時間", "吃什麼", "備註"], [
+ ["07:30 早餐", "水煮蛋或蒸蛋 2 顆 + 無糖豆漿 1 杯 + 地瓜或吐司", "豆漿加膠原蛋白粉、蔬菜粉；早餐後吃維他命 C；益生菌照包裝；抹茶粉可在這時喝"],
+ ["12:00 午餐", "便當或自助餐：雞胸、魚或豆腐 1 個手掌心 + 青菜 2 份 + 飯半碗到一碗", "不吃辣、少油炸；加一份芭樂或奇異果"],
+ ["15:30 點心", "無糖優格 + 冷凍藍莓一小把，或茶葉蛋 1 顆", "這之後不再碰咖啡因"],
+ ["19:00 晚餐", "清蒸魚或豆腐蛋、燙青菜、清湯、飯", "吃清淡，睡前 3 小時吃完"],
+ ["22:30–23:00", "喝水、做晚間保養", "保養照「術後每天怎麼擦」；23:00 上床"],
+]))
+
+B.append('<h3>睡眠怎麼排（平日上班、約 18:00 下班）</h3>' + tbl(["時間", "做什麼"], [
+ ["18:00 下班", "不要想著補工作；晚餐在 19:00 左右吃"],
+ ["21:30", "螢幕調暗、關工作訊息，看輕鬆的東西。睡前 30–60 分鐘減少滑手機（常識）"],
+ ["22:30", "晚間保養（洗臉 → 保養）"],
+ ["23:00", "上床；07:00 起，睡滿 8 小時。週末起床時間不要比平日晚超過 1 小時；午睡 30 分鐘內"],
+ ["12/11（五）", "照 23:00 睡，不要因為緊張熬夜；酒不要碰"],
+ ["12/12（六）", "早起到診所（照計畫提早到）。回家 3–4 小時後做第一次保養，睡前再做一次，23:00 上床"],
+ ["12/13 – 12/14", "維持 23:00 睡 07:00 起，不要因為放假就晚睡晚起"],
+]))
+B.append(tips([
+ ("ev", "睡眠不足或睡不好，皮膚屏障修復比較慢；心理壓力也會讓屏障修復變慢", "2·3"),
+ ("cl", "<b>睡姿與枕頭：</b>前 2–3 晚頭墊高（2–3 個枕頭，照計畫頭墊高一點）、盡量仰睡，避免側臉壓著或臉朝下；枕頭套術前先洗，術後前 3 晚換乾淨的", "7"),
+ ("cl", "<b>手機、眼鏡、化妝刷：</b>會碰到臉的東西擦乾淨；診所衛教建議保持臉部周邊乾淨，降低感染和冒痘機會", "7"),
+ ("se", "<b>壓力：</b>12/12–12/16 盡量不要排最累的專案；睡前不要處理工作訊息；散步 15–20 分鐘比滑手機放鬆", "3"),
+ ("se", "<b>夜晚少看亮的螢幕、少熬夜：</b>熬夜等於把睡眠縮短，上面的修復研究看的就是這個"),
+]))
+
+B.append('<h3>洗澡、流汗、運動，什麼時候恢復</h3>' + tbl(["項目", "日期", "怎麼做"], [
+ ["淋浴", "12/12 當天不淋浴；12/13 起可以", "水溫微溫、不要燙，5–10 分鐘；洗頭時臉朝後，泡沫不要流過臉；臉照保養計畫洗。不泡澡、不三溫暖"],
+ ["散步", "12/13 起", "輕鬆走路 20–30 分鐘可以，不要走到大量流汗；戴帽子、擦防曬"],
+ ["一般運動", "12/17 起（第 5 天）", "先輕度（快走、伸展、輕負重），皮膚不紅不刺痛再加強；微針第 5 天前不做激烈運動"],
+ ["正常運動", "12/20 起", "皮膚沒有發紅刺痛就恢復；TCA 的痂如果還在，大量流汗先避開"],
+ ["游泳", "12/20 起", "一週內不游泳（照計畫），要等第 7 天之後"],
+ ["泡湯／三溫暖", "至少 12/19 之後", "診所建議從 48 小時到 7 天不等，保守等皮膚不紅、不刺痛再去；有疑問照醫師指示"],
+]))
+B.append('<p class="mini">日期是照你的計畫（24 小時內不淋浴、第 5 天前不激烈運動、一週內不游泳）；診所衛教也建議前幾天避免流汗與高溫 <sup class="rf"><a href="#refs">7·8</a></sup>。</p>')
+
+B.append('<h3>酒、菸、咖啡因</h3>' + tips([
+ ("ev", "<b>酒：</b>12/5 – 12/19 滴酒不沾最理想；至少 12/12 前後各一週不要喝。酒精會影響血管新生、膠原和感染抵抗力；診所也常建議術後 1 週避免。你在吃口服 A 酸，喝酒的限制請另外問醫師", "4·8"),
+ ("ev", "<b>菸（含電子菸）：</b>如果有，術前術後都要避開；抽菸會讓癒合變慢、增加感染（尼古丁會影響血流）", "4"),
+ ("ev", "<b>咖啡、茶、抹茶：</b>一天 1–2 杯、全部放在下午 2 點前。睡前 6 小時內喝仍會讓睡眠少約 1 小時", "6"),
+ ("se", "<b>飲料：</b>以水和無糖豆漿為主；含糖手搖飲偶爾喝就好，不要取代水"),
+]))
+B.append('<p class="mini">以上是一般建議，不是醫療建議。你在吃口服 A 酸，任何吃藥、停藥、恢復的決定都<b>照醫師指示</b>，並請醫師知道你要做微針、可能加 TCA。</p>')
+
+REFS = [
+ ("Diet in Wound Care: Can Nutrition Impact Healing?（Cutis 2021，蛋白質、維他命 C、鋅）", "https://doi.org/10.12788/cutis.0407"),
+ ("睡眠限制會延遲皮膚屏障修復（J Appl Physiol 2018）", "https://doi.org/10.1152/japplphysiol.00547.2017"),
+ ("Stress-Induced Changes in Skin Barrier Function in Healthy Women（J Invest Dermatol 2001，壓力、睡眠剝奪）", "https://www.jidonline.org/article/S0022-202X%2815%2941329-6/fulltext"),
+ ("Factors Affecting Wound Healing（酒精、抽菸，PMC）", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2903966/"),
+ ("Effects of Oral Collagen for Skin Anti-Aging: Systematic Review and Meta-Analysis（Nutrients 2023）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10180699/"),
+ ("Caffeine Effects on Sleep Taken 0, 3, or 6 Hours before Going to Bed（J Clin Sleep Med 2013）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807/"),
+ ("Stone Oak Dermatology：微針術前術後衛教（睡姿、運動、酒精、布洛芬）", "https://www.stoneoakdermatology.com/media/uploads/2023/07/Microneedling-Pre-and-Post-Care-Instructions.pdf"),
+ ("荃威診所：微針電波術後護理及注意事項（台灣診所衛教）", "https://www.wholehealth8899.com/article_detail/47"),
+]
+refs = "".join(f'<li><a href="{u}" rel="noopener noreferrer">{t}</a></li>' for t, u in REFS)
+boost_html = (
+ '<section class="card boost" id="boost"><header><div><h2>怎麼恢復更快：飲食與作息建議</h2>'
+ '<p class="dates">吃什麼、怎麼吃、什麼時候吃，加上睡眠和生活作息</p></div></header>'
+ + "".join(B) + '</section>')
+refs_html = ('<section class="card refs" id="refs"><header><div><h2>參考</h2><p class="dates">上方標示的數字對應這裡</p></div></header>'
+ f'<ol class="reflist">{refs}</ol></section>')
+
 def tag_ids(sec):
     n = 0
     out = []
@@ -265,7 +391,7 @@ def render_sec(sec):
             f'<span class="prog" data-prog="{sec["id"]}">0/0</span></header>'
             f'<p class="note">{sec["note"]}</p>{g}</section>')
 
-nav = [(s["id"], s["title"].replace("如果加做 TCA CROSS", "TCA 加做")) for s in S] + [("ref", "快速對照"), ("warn", "回診警訊")]
+nav = [("boost", "恢復更快")] + [(s["id"], s["title"].replace("如果加做 TCA CROSS", "TCA 加做")) for s in S] + [("ref", "快速對照"), ("warn", "回診警訊"), ("refs", "參考")]
 chips = "".join(f'<a class="chip" href="#{i}">{t}</a>' for i, t in nav)
 secs = "".join(render_sec(s) for s in S)
 four = "".join(f"<li><b>{a}</b>：{b}</li>" for a, b in FOUR)
@@ -332,6 +458,38 @@ th{width:32%;font-weight:700}
 .card.warn ul{margin:.5rem 0 0;padding-left:1.1rem}
 .card.warn li{margin:.3rem 0}
 .reset{display:block;margin:0 0 1rem;width:100%;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--muted);padding:.55rem;font:inherit;font-size:.85rem;cursor:pointer}
+.card.boost{border:2px solid var(--accent);border-top-width:6px}
+.card.boost h2{font-size:1.3rem}
+.card.boost h3{font-size:.95rem;margin:1.4rem 0 .4rem;padding-top:.8rem;border-top:1px solid var(--line);color:var(--fg)}
+.legend{margin:.7rem 0 0;font-size:.8rem;color:var(--muted);line-height:2}
+.tg{display:inline-block;flex:none;border-radius:999px;padding:.05rem .55rem;font-size:.7rem;font-weight:700;line-height:1.5;margin-right:.35rem;white-space:nowrap;border:1px solid transparent}
+.tg.ev{background:var(--accent);color:var(--paper)}
+.tg.ind{background:var(--paper);color:var(--accent);border-color:var(--accent)}
+.tg.cl{background:var(--tca-bg);color:var(--tca-ink);border-color:var(--tca-line)}
+.tg.se{background:var(--paper);color:var(--muted);border-color:var(--line)}
+.tips{list-style:none;margin:0;padding:0}
+.tips li{padding:.55rem 0;border-top:1px solid var(--line);font-size:.93rem}
+.tips li:first-child{border-top:0}
+.tips li .tg{margin-top:.2rem;vertical-align:top}
+.tips li span:last-child{display:inline}
+.rf{font-size:.7rem;margin-left:.15rem}
+.rf a{color:var(--accent);text-decoration:none;font-weight:700}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.grid{font-size:.85rem}
+table.grid th,table.grid td{padding:.5rem .5rem;border:1px solid var(--line);vertical-align:top}
+table.grid thead th{background:var(--bg);width:auto;font-size:.78rem}
+@media (max-width:640px){
+table.grid thead{display:none}
+table.grid,table.grid tbody,table.grid tr,table.grid td{display:block;width:100%}
+table.grid tr{border:1px solid var(--line);border-radius:.6rem;margin:0 0 .6rem;padding:.2rem .6rem;background:var(--paper)}
+table.grid td{border:0;border-top:1px solid var(--line);padding:.4rem 0}
+table.grid td:first-child{border-top:0;font-weight:700}
+table.grid td:not(:first-child)::before{content:attr(data-l);display:block;font-size:.72rem;font-weight:700;color:var(--accent);margin-bottom:.1rem}
+}
+.mini{font-size:.78rem;color:var(--muted);margin:.4rem 0 0}
+.reflist{margin:.6rem 0 0;padding-left:1.3rem;font-size:.85rem}
+.reflist li{margin:.4rem 0}
+.reflist a{color:var(--accent)}
 footer{max-width:42rem;margin:0 auto;padding:0 1rem 2.5rem;color:var(--muted);font-size:.8rem}
 footer p{margin:.3rem 0}
 """
@@ -398,6 +556,7 @@ PAGE = f"""<!DOCTYPE html>
 <nav class="chips" aria-label="章節"><div class="in">{chips}</div></nav>
 <main>
 <div class="four"><h2>先記住四件事</h2><ul>{four}</ul></div>
+{boost_html}
 {secs}
 <section class="card" id="ref"><header><div><h2>快速對照</h2><p class="dates">防曬怎麼選 · 晚上怎麼擦</p></div></header>
 <h3>防曬怎麼選（每天都要擦）</h3><table>{sun}</table>
@@ -406,6 +565,7 @@ PAGE = f"""<!DOCTYPE html>
 </section>
 <section class="card warn" id="warn"><header><div><h2>出現這些要回診</h2><p class="dates">不要等，直接聯絡雅丰</p></div></header>
 <ul>{warn}</ul></section>
+{refs_html}
 <button class="reset" id="reset" type="button">清除所有勾選</button>
 </main>
 <footer>
