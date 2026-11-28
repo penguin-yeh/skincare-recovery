@@ -9,8 +9,36 @@ def own(*pairs):
     out = []
     for label, prod in pairs:
         out.append(f'<span class="own">{label} → ✅ {prod}</span>')
-    return "".join(out)
+    return f'<span class="owns">{"".join(out)}</span>' if out else ""
 NO = '<span class="nohave">未有</span>'
+
+def pack_bits(html):
+    """證據標籤在句首，參考數字接在句尾；產品標籤另起一列。"""
+    import re
+    owns = []
+    def take_owns(m):
+        owns.extend(re.findall(r'<span class="own">.*?</span>', m.group(0)))
+        return ""
+    html = re.sub(r'<span class="owns">(?:<span class="own">.*?</span>)*</span>', take_owns, html)
+    def take_own(m):
+        owns.append(m.group(0))
+        return ""
+    html = re.sub(r'<span class="own">.*?</span>', take_own, html)
+    refs = []
+    def take_rf(m):
+        refs.append(m.group(0))
+        return ""
+    html = re.sub(r'<sup class="rf">.*?</sup>', take_rf, html)
+    tags = []
+    def take_tg(m):
+        tags.append(m.group(0))
+        return ""
+    html = re.sub(r'<span class="tg\b[^"]*">.*?</span>', take_tg, html)
+    html = re.sub(r'<span>\s*</span>', '', html)
+    html = html.strip()
+    row = f'<span class="owns">{"".join(owns)}</span>' if owns else ""
+    return "".join(tags) + html + "".join(refs) + row
+
 
 def ev(kind, n=""):
     labels = {"ev": "研究支持", "ind": "間接證據", "cl": "診所衛教", "se": "常識"}
@@ -286,7 +314,7 @@ T = {
 }
 def tip(tag, text, ref=""):
     r = f'<sup class="rf"><a href="#refs">{ref}</a></sup>' if ref else ""
-    return f'<li>{T[tag]}<span>{text}{r}</span></li>'
+    return f'<li>{pack_bits(T[tag] + text + r)}</li>'
 def tips(rows):
     return '<ul class="tips">' + "".join(tip(*r) for r in rows) + "</ul>"
 def tbl(head, rows, cls=""):
@@ -483,7 +511,7 @@ def tag_ids(sec):
 def render_item(i, t):
     sub = t.startswith("　")
     cls = ' class="sub"' if sub else ""
-    return f'<li{cls}>{t.lstrip("　")}</li>'
+    return f'<li{cls}>{pack_bits(t.lstrip("　"))}</li>'
 
 def render_sec(sec):
     tone = sec.get("tone", "")
@@ -497,7 +525,7 @@ def render_sec(sec):
 nav = [("boost", "恢復更快"), ("extra", "可以多做")] + [(s["id"], s["title"].replace("如果加做 TCA CROSS", "TCA 加做")) for s in S] + [("ref", "快速對照"), ("warn", "回診警訊"), ("refs", "參考")]
 chips = "".join(f'<a class="chip" href="#{i}">{t}</a>' for i, t in nav)
 secs = "".join(render_sec(s) for s in S)
-four = "".join(f"<li><b>{a}</b>：{b}</li>" for a, b in FOUR)
+four = "".join(f"<li><b>{a}</b>：{pack_bits(b)}</li>" for a, b in FOUR)
 sun = "".join(f"<tr><th>{a}</th><td><b>{b}</b><br>{c}</td></tr>" for a, b, c in SUN)
 night = "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in NIGHT)
 warn = "".join(f"<li>{w}</li>" for w in WARN)
@@ -557,7 +585,8 @@ th{width:32%;font-weight:700}
 .legend .lg-row{display:grid;grid-template-columns:5.4rem 1fr;column-gap:.6rem;align-items:center}
 .legend .tg{width:5.4rem;margin-right:0;text-align:center;box-sizing:border-box}
 .legend .lg-desc{min-width:0}
-.own{display:inline-block;margin:.2rem .3rem 0 0;border:1px solid var(--accent);border-radius:999px;padding:.08rem .5rem;font-size:.72rem;font-weight:700;color:var(--accent);line-height:1.45;vertical-align:middle;background:var(--paper)}
+.owns{display:flex;flex-wrap:wrap;gap:.28rem .32rem;margin-top:.35rem;align-items:center;justify-content:flex-start}
+.own{display:inline-flex;align-items:center;box-sizing:border-box;margin:0;border:1px solid var(--accent);border-radius:999px;padding:0 .55rem;height:1.6rem;font-size:.72rem;font-weight:700;color:var(--accent);line-height:1;background:var(--paper);white-space:nowrap;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .nohave{display:inline-block;margin:.2rem .3rem 0 0;border:1px solid var(--line);border-radius:999px;padding:.08rem .5rem;font-size:.7rem;color:var(--muted);line-height:1.45;vertical-align:middle}
 .card.extra{margin-top:0}
 .tg{display:inline-block;flex:none;border-radius:999px;padding:.05rem .55rem;font-size:.7rem;font-weight:700;line-height:1.5;margin-right:.35rem;white-space:nowrap;border:1px solid transparent}
@@ -569,8 +598,7 @@ th{width:32%;font-weight:700}
 .tips li{padding:.55rem 0;border-top:1px solid var(--line);font-size:.93rem}
 .tips li:first-child{border-top:0}
 .tips li .tg{margin-top:.2rem;vertical-align:top}
-.tips li span:last-child{display:inline}
-.rf{font-size:.7rem;margin-left:.15rem}
+.rf{font-size:.7rem;margin-left:.12rem;font-weight:700;white-space:nowrap;vertical-align:super;line-height:0}
 .rf a{color:var(--accent);text-decoration:none;font-weight:700}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table.grid{font-size:.85rem}
