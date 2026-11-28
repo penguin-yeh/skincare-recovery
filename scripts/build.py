@@ -258,9 +258,14 @@ def tbl(head, rows, cls=""):
     return f'<div class="tw"><table class="grid {cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
 
 B = []
-B.append('<div class="legend">'
- + T["ev"] + "有人體研究／整合分析　" + T["ind"] + "來自其他傷口研究，沒有微針的直接研究　" + T["cl"] + "多間診所衛教常見，沒有直接研究　" + T["se"] + "一般健康常識，沒有針對微針的研究"
- + '</div>')
+B.append(
+    '<div class="legend">'
+    '<div class="lg-row">' + T["ev"] + '<span class="lg-desc">有人體研究／整合分析</span></div>'
+    '<div class="lg-row">' + T["ind"] + '<span class="lg-desc">來自其他傷口研究，沒有微針的直接研究</span></div>'
+    '<div class="lg-row">' + T["cl"] + '<span class="lg-desc">多間診所衛教常見，沒有直接研究</span></div>'
+    '<div class="lg-row">' + T["se"] + '<span class="lg-desc">一般健康常識，沒有針對微針的研究</span></div>'
+    '</div>'
+)
 
 B.append('<h3>先抓這 5 件事（效果最大）</h3>' + tips([
  ("ev", "<b>睡好、睡固定：</b>每晚 23:00 前後上床、睡滿 7–8 小時。實驗中睡眠被限制的人，皮膚屏障修復比睡飽的人慢約 0.8 天（4.2 天 → 5.0 天）；睡眠不足和心理壓力也會讓屏障修復變慢", "2·3"),
@@ -461,7 +466,10 @@ th{width:32%;font-weight:700}
 .card.boost{border:2px solid var(--accent);border-top-width:6px}
 .card.boost h2{font-size:1.3rem}
 .card.boost h3{font-size:.95rem;margin:1.4rem 0 .4rem;padding-top:.8rem;border-top:1px solid var(--line);color:var(--fg)}
-.legend{margin:.7rem 0 0;font-size:.8rem;color:var(--muted);line-height:2}
+.legend{display:grid;gap:.4rem;margin:.7rem 0 0;font-size:.8rem;color:var(--muted);line-height:1.4}
+.legend .lg-row{display:grid;grid-template-columns:5.4rem 1fr;column-gap:.6rem;align-items:center}
+.legend .tg{width:5.4rem;margin-right:0;text-align:center;box-sizing:border-box}
+.legend .lg-desc{min-width:0}
 .tg{display:inline-block;flex:none;border-radius:999px;padding:.05rem .55rem;font-size:.7rem;font-weight:700;line-height:1.5;margin-right:.35rem;white-space:nowrap;border:1px solid transparent}
 .tg.ev{background:var(--accent);color:var(--paper)}
 .tg.ind{background:var(--paper);color:var(--accent);border-color:var(--accent)}
